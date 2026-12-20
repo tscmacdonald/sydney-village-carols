@@ -35,7 +35,7 @@ PartPOneVoiceOne =  \relative bes' {
     d4 c4 bes4 a4 | % 7
     g2 g4 a4 | % 8
     bes4 a4 g4 fis4 | % 9
-    g2 \fermata bes2 | \barNumberCheck #10
+    g2 \fermata \repeat segno 2 { bes2 | \barNumberCheck #10
     bes4 bes4 bes4 d8 ( [ c8 ) ] | % 11
     bes2 bes4 bes4 | % 12
     es,4 es4 d4 d4 | % 13
@@ -47,7 +47,7 @@ PartPOneVoiceOne =  \relative bes' {
     \numericTimeSignature\time 4/4  bes4 bes4 c4 c4 | % 18
     d2 es4 c4 | % 19
     bes4 bes4 a8 ( [ g8 ) ] a4 | \barNumberCheck #20
-	bes2 \fermata }
+	bes2 \fermata } }
     }
 
 PartPOneVoiceOneLyricsOne =  \lyricmode { 
@@ -70,7 +70,7 @@ PartPTwoVoiceOne =  \relative d' {
     d4 d4 d4 es4 | % 7
     bes2 bes4 es4  | % 8
     d4 es4 d4 d4 | % 9
-    bes2 \fermata d2 | \barNumberCheck #10
+    bes2 \fermata  \repeat segno 2 { d2 | \barNumberCheck #10
     d4 d4 d4 f4 | % 11
     d2 d4 d4 | % 12
     c4 c4 d4 bes4 | % 13
@@ -83,7 +83,7 @@ PartPTwoVoiceOne =  \relative d' {
     f2 g4 es4 | % 19
     d4 d4 c4 c4 | \barNumberCheck #20
     
-    d2 \fermata }
+    d2 \fermata }}
     }
 
 PartPTwoVoiceOneLyricsOne =  \lyricmode { 
@@ -132,7 +132,7 @@ PartPThreeVoiceOne =  \relative f' {
     g4 fis4 g4 a4 | % 7
     bes2 bes4 c4  | % 8
     d4 c4 bes4 a4 | % 9
-    g2 \fermata f2 | \barNumberCheck #10
+    g2 \fermata  \repeat segno 2 {  f2 | \barNumberCheck #10
     f4 f4 f4 f4 | % 11
     f2 f4 f4 | % 12
     a4 a4 bes4 f4 | % 13
@@ -145,7 +145,7 @@ PartPThreeVoiceOne =  \relative f' {
     bes2 bes4 g4 | % 19
     f4 f4 f4 f4 | \barNumberCheck #20
    
-    f2 \fermata }
+    f2 \fermata }}
     }
 
 PartPThreeVoiceOneLyricsOne =  \lyricmode { Come all ye "wear-y" \skip4
@@ -166,7 +166,7 @@ PartPFourVoiceOne =  \relative bes, {
     g4 a4 bes4 c4 | % 7
     d2 d4 fis4  | % 8
     g4 c,4 d4 d4 | % 9
-    g,2 \fermata bes2 | \barNumberCheck #10
+    g,2 \fermata  \repeat segno 2 { bes2 | \barNumberCheck #10
     bes4 bes4 bes4 f4 | % 11
     bes2 bes4 bes4 | % 12
     c4 c4 bes4 bes4 | % 13
@@ -177,7 +177,7 @@ PartPFourVoiceOne =  \relative bes, {
     \numericTimeSignature\time 4/4  d,4 d4 f4 f4 | % 18
     bes4 ( as4 ) g4 es4 | % 19
     f4 f4 f,4 f4 | \barNumberCheck #20
-    bes2 \fermata }
+    bes2 \fermata }}
     }
 
 PartPFourVoiceOneLyricsOne =  \lyricmode { Come all ye "wear-y" \skip4
@@ -196,7 +196,7 @@ PartPFourVoiceOneLyricsOne =  \lyricmode { Come all ye "wear-y" \skip4
             
             \context Staff << 
                 \context Voice = "PartPOneVoiceOne" { \PartPOneVoiceOne }
-                \new Lyrics = "firstVerse" \lyricsto "PartPOneVoiceOne" \PartPOneVoiceOneLyricsOne
+                \new Lyrics\with { \override LyricText.font-shape = #'italic } \lyricsto "PartPOneVoiceOne" \PartPOneVoiceOneLyricsOne
 				%\new Lyrics \lyricsto "PartPOneVoiceOne" \PartPOneVoiceOneLyricsTwo
 				%\new Lyrics \lyricsto "PartPOneVoiceOne" \PartPOneVoiceOneLyricsThree
 							>>
@@ -214,7 +214,7 @@ PartPFourVoiceOneLyricsOne =  \lyricmode { Come all ye "wear-y" \skip4
         \new Staff <<
             \context Staff << 
                 \context Voice = "PartPThreeVoiceOne" { \PartPThreeVoiceOne }
-				\new Lyrics = "TfirstVerse"\lyricsto "PartPThreeVoiceOne"  \PartPThreeVoiceOneLyricsOne
+				\new Lyrics \with { \override LyricText.font-shape = #'italic } \lyricsto "PartPThreeVoiceOne"  \PartPThreeVoiceOneLyricsOne
 				%\new Lyrics \lyricsto "PartPThreeVoiceOne"   \PartPOneVoiceOneLyricsTwo
 				%\new Lyrics \lyricsto "PartPThreeVoiceOne"  \PartPOneVoiceOneLyricsThree
 				
@@ -223,7 +223,7 @@ PartPFourVoiceOneLyricsOne =  \lyricmode { Come all ye "wear-y" \skip4
         \new Staff <<
            \context Staff << 
                 \context Voice = "PartPFourVoiceOne" { \PartPFourVoiceOne }
-				\new Lyrics \lyricsto "PartPFourVoiceOne"  \PartPFourVoiceOneLyricsOne
+				\new Lyrics \with { \override LyricText.font-shape = #'italic } \lyricsto "PartPFourVoiceOne"  \PartPFourVoiceOneLyricsOne
 				%\new Lyrics \lyricsto "PartPFourVoiceOne"  %\PartPOneVoiceOneLyricsTwo
 				%\new Lyrics \lyricsto "PartPFourVoiceOne"
 				%\PartPOneVoiceOneLyricsThree

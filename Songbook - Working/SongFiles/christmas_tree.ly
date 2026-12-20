@@ -41,7 +41,7 @@ title = "The Christmas Tree"
 	
 	
 PartPOneVoiceOne =  \relative d' {
-    \clef "treble" \key g \major \time 2/4 \partial 8 d8  | % 2
+    \clef "treble" \key g \major \time 2/4 \partial 8 d8^"Solo"  | % 2
     g8 [ b8 ] a8. [ d,16 ] | % 3
     g8 [ g8 ] fis8. [ d16 ] | % 4
     g8 [ b8 ] d16 [ b8. ] | % 5
@@ -59,7 +59,7 @@ PartPOneVoiceOne =  \relative d' {
     a16 [ a16 a16 a16 ] b8 [ cis8 ] | % 17
     d4. \bar "||" \break
     
-    d8 |
+    d8^"Chorus" |
     d4. d8 | 
     d4. d8 | % 21
     d8 [ d8 ] d8 [ d8 ]  | % 22

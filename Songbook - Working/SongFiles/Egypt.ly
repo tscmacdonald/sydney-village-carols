@@ -32,7 +32,7 @@ PartPOneVoiceOne =  \relative d' {
     g2. g4 | % 6
     fis4 ( a4 ) a4 ( b4 )  | % 7
     a4 ( g4 ) fis4 ( e4 ) | % 8
-    d1 | % 9
+    d1 \repeat segno 2 { | % 9
     d'2 d4 d4 | \barNumberCheck #10
     b2. d4 | % 11
     c2 b2 | % 12
@@ -44,7 +44,7 @@ PartPOneVoiceOne =  \relative d' {
     d4 ( b4 g4 e4  | % 18
     d4 g4 b4 ) c4 | % 19
     b2 a2 | \barNumberCheck #20
-    g2. }
+    g2. }}
     }
 
 PartPOneVoiceOneLyricsOne =  \lyricmode {
@@ -69,7 +69,7 @@ PartPOneVoiceOneLyricsTwo =  \lyricmode {
 	
 PartPOneVoiceOneLyricsThree =  \lyricmode {
 \set stanza = "3. "
-There -- fore let us up -- lift out voice,
+There -- fore let us up -- lift our voice,
 And al -- le -- lu -- iah sing;
 For e -- ver -- more let us re -- joice
 In Is -- rael's ho -- ly King,
@@ -87,7 +87,7 @@ PartPTwoVoiceOne =  \relative d' {
     g2. g4 | % 6
     d2 d2  | % 7
     fis4 ( e4 ) d4 ( cis4 ) | % 8
-    d1 | % 9
+    d1 \repeat segno 2 {| % 9
     b'2 b4 b4 | \barNumberCheck #10
     g2. b4 | % 11
     e,2 d2 | % 12
@@ -99,7 +99,7 @@ PartPTwoVoiceOne =  \relative d' {
     r2 r4 g4  | % 18
     g4 ( b4 g4 ) g4 | % 19
     g2 fis2 | \barNumberCheck #20
-    d2. }
+    d2. }}
     }
 
 PartPTwoVoiceOneLyricsOne =  \lyricmode { Christ -- ians a -- wake un --
@@ -117,7 +117,7 @@ PartPThreeVoiceOne =  \relative g' {
     g2. g4 | % 6
     a2 a4 ( g4 )  | % 7
     a2 a4 ( g4 ) | % 8
-    fis1 | % 9
+    fis1 \repeat segno 2 {| % 9
     b2 b4 b4 | \barNumberCheck #10
     d2. b4 | % 11
     g2 g2 | % 12
@@ -129,7 +129,7 @@ PartPThreeVoiceOne =  \relative g' {
     d'2 r4 e4  | % 18
     d4. ( c8 b4 ) c4 | % 19
     d2 fis,2 | \barNumberCheck #20
-    g2. }
+    g2. }}
     }
 	
 PartPOneVoiceTwoLyricsOne =  \lyricmode {
@@ -154,7 +154,7 @@ PartPOneVoiceTwoLyricsTwo =  \lyricmode {
 	
 PartPOneVoiceTwoLyricsThree =  \lyricmode {
 \set stanza = "3. "
-There -- fore let us up -- lift out voice,
+There -- fore let us up -- lift our voice,
 And al -- le -- lu -- iah sing;
 For e -- ver -- more let us re -- joice
 In Is -- rael's ho -- ly King,
@@ -176,7 +176,7 @@ PartPFourVoiceOne =  \relative g, {
     g,2. g'4 | % 6
     d2 fis4 ( g4 )  | % 7
     a2 a,2 | % 8
-    d1 | % 9
+    d1\repeat segno 2 { | % 9
     R1 | \barNumberCheck #10
     g4 g8. [ g16 ] g4 g4 | % 11
     c,2 g2 | % 12
@@ -188,7 +188,7 @@ PartPFourVoiceOne =  \relative g, {
     g,2 r4 g'8 ( [ a8 ) ]  | % 18
     b4 ( g4 e4 ) c4 | % 19
     d2 d2 | \barNumberCheck #20
-    g,2. }
+    g,2. }}
     }
 
 PartPFourVoiceOneLyricsOne =  \lyricmode { Christ -- ians a -- wake un
@@ -214,7 +214,7 @@ PartPFourVoiceOneLyricsOne =  \lyricmode { Christ -- ians a -- wake un
         \new Staff <<
             \context Staff << 
                 \context Voice = "PartPTwoVoiceOne" { \PartPTwoVoiceOne }
-				\new Lyrics \lyricsto "PartPTwoVoiceOne" \PartPOneVoiceOneLyricsOne
+				\new Lyrics \with { \override LyricText.font-shape = #'italic }  \lyricsto "PartPTwoVoiceOne" \PartPOneVoiceOneLyricsOne
 				%\new Lyrics \lyricsto "PartPTwoVoiceOne"
 				%\new Lyrics \lyricsto "PartPTwoVoiceOne" 
 				%\PartPOneVoiceOneLyricsThree
@@ -233,7 +233,7 @@ PartPFourVoiceOneLyricsOne =  \lyricmode { Christ -- ians a -- wake un
         \new Staff <<
            \context Staff << 
                 \context Voice = "PartPFourVoiceOne" { \PartPFourVoiceOne }
-				\new Lyrics \lyricsto "PartPFourVoiceOne"  \PartPOneVoiceOneLyricsOne
+				\new Lyrics \with { \override LyricText.font-shape = #'italic }  \lyricsto "PartPFourVoiceOne"  \PartPOneVoiceOneLyricsOne
 				%\new Lyrics \lyricsto "PartPFourVoiceOne"  
 				%\new Lyrics \lyricsto "PartPFourVoiceOne"
 				%\PartPOneVoiceOneLyricsThree

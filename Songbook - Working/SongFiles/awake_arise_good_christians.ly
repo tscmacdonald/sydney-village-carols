@@ -38,8 +38,8 @@ PartPOneVoiceOne =  \relative d' {
     f4 d8 ( [ es8 ) ] f4 f4 | % 15
     g8 ( [ a8 ) ] bes2 c4 | % 16
     d4. bes8 c4 c4 | % 17
-    bes2. \bar "||"
-    bes4  | % 19
+    bes2. \bar "||" \repeat segno 2 {
+    bes4   | % 19
     c2 c4 d8 ( [ c8 ) ] | \barNumberCheck #20
     bes2 bes4 g4  | % 21
     f2 bes4 d4 | % 22
@@ -47,7 +47,7 @@ PartPOneVoiceOne =  \relative d' {
     bes2 bes4 f4 | % 24
     g4 ( bes4 ) es4 ^\fermata g,4 | % 25
     f4 d'2 c4 | % 26
-    bes2. \bar "|." }
+    bes2. \bar "|." }}
 
 PartPOneVoiceOneLyricsOne =  \lyricmode { 
 	\set stanza = "1. "
@@ -57,6 +57,7 @@ PartPOneVoiceOneLyricsOne =  \lyricmode {
 	was born up -- on this day; 
 	The self -- same moon was shin -- ing that now is in the sky
     when a ho -- ly band of an -- gels came down from God on high.
+	\override Lyrics.LyricText.font-shape = #'italic
     'Ho -- san -- nah, Ho -- san -- nah!' to Je -- sus we'll sing, 
 	'Ho -- san -- nah, Ho -- san -- nah! Our Sa -- viour and King.'}
 	
@@ -94,7 +95,7 @@ PartPTwoVoiceOne =  \relative bes {
     d4 bes8 ( [ c8 ) ] d4 d4 | % 15
     es4 g2 f4 | % 16
     f4 f4 es4 es4 | % 17
-    d2. \bar "||"
+    d2. \bar "||" \repeat segno 2 {
     
     d4 | % 19
     f2 f4 f4 | \barNumberCheck #20
@@ -104,7 +105,7 @@ PartPTwoVoiceOne =  \relative bes {
     d4 ( es4 ) f4 d4 | % 24
     es4 ( f4 ) g4 ^\fermata es4 | % 25
     d4 f2 es4 | % 26
-    d2. \bar "|."}
+    d2. \bar "|."} }
 
 PartPTwoVoiceOneLyricsOne =  \lyricmode { A -- "wake,a" -- \skip4 \skip4
     "rise,good" Christ -- ians let no -- thing you dis -- "may," Re --
@@ -205,16 +206,15 @@ PartPFourVoiceOneLyricsOne =  \lyricmode { A -- "wake,a" -- \skip4
                 \context Voice = "PartPOneVoiceOne" { \PartPOneVoiceOne }
                 \new Lyrics \lyricsto "PartPOneVoiceOne" \PartPOneVoiceOneLyricsOne
 				\new Lyrics \lyricsto "PartPOneVoiceOne" \PartPOneVoiceOneLyricsTwo
-				\new Lyrics \lyricsto "PartPOneVoiceOne" 
-				\PartPOneVoiceOneLyricsThree
+				\new Lyrics \lyricsto "PartPOneVoiceOne" \PartPOneVoiceOneLyricsThree
 							>>
 					>>
         \new Staff <<
             \context Staff << 
                 \context Voice = "PartPTwoVoiceOne" { \PartPTwoVoiceOne }
-				\new Lyrics \lyricsto "PartPTwoVoiceOne" \PartPOneVoiceOneLyricsOne
-				%\new Lyrics \lyricsto "PartPTwoVoiceOne"  %\PartPOneVoiceOneLyricsTwo
-				%\new Lyrics \lyricsto "PartPTwoVoiceOne" 
+				\new Lyrics  \with { \override LyricText.font-shape = #'italic } \lyricsto "PartPTwoVoiceOne" \PartPOneVoiceOneLyricsOne
+				%\new Lyrics \lyricsto "PartPTwoVoiceOne" \PartPOneVoiceOneLyricsTwo
+				%\new Lyrics \lyricsto "PartPTwoVoiceOne" \PartPOneVoiceOneLyricsThree
 				%\PartPOneVoiceOneLyricsThree
 				
 							>>
@@ -223,16 +223,14 @@ PartPFourVoiceOneLyricsOne =  \lyricmode { A -- "wake,a" -- \skip4
             \context Staff << 
                 \context Voice = "PartPThreeVoiceOne" { \PartPThreeVoiceOne }
 				\new Lyrics \lyricsto "PartPThreeVoiceOne"  \PartPOneVoiceOneLyricsOne
-				\new Lyrics \lyricsto "PartPThreeVoiceOne"   \PartPOneVoiceOneLyricsTwo
-				\new Lyrics \lyricsto "PartPThreeVoiceOne"  
-				\PartPOneVoiceOneLyricsThree
-				
+				\new Lyrics \lyricsto "PartPThreeVoiceOne"  \PartPOneVoiceOneLyricsTwo
+				\new Lyrics \lyricsto "PartPThreeVoiceOne"  \PartPOneVoiceOneLyricsThree
                 >>
             >>
         \new Staff <<
            \context Staff << 
                 \context Voice = "PartPFourVoiceOne" { \PartPFourVoiceOne }
-				\new Lyrics \lyricsto "PartPFourVoiceOne"  \PartPOneVoiceOneLyricsOne
+				\new Lyrics  \with { \override LyricText.font-shape = #'italic } \lyricsto "PartPFourVoiceOne"  \PartPOneVoiceOneLyricsOne
 				%\new Lyrics \lyricsto "PartPFourVoiceOne"  %\PartPOneVoiceOneLyricsTwo
 				%\new Lyrics \lyricsto "PartPFourVoiceOne"
 				%\PartPOneVoiceOneLyricsThree

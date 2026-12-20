@@ -43,7 +43,7 @@ PartPOneVoiceOne =  \relative a' {
     d2 b4 | % 19
     cis4 ( b4 ) a4  | \barNumberCheck #20
     b4 ( a4 ) gis4 | % 21
-    a2 \bar "||"
+    a2 \bar "||" \break
      | % 22
     a8. [ gis16 ]  | % 23
     fis4 fis4 b8. [ a16 ] | % 24
@@ -64,6 +64,7 @@ News from the re -- gions of the skies,
 Our Sa -- viour's born to -- day, __
 Our Sa -- viour's born to -- day, 
 Our Sa -- viour's born to -- day. 
+\override Lyrics.LyricText.font-shape = #'italic
 Hal -- le -- lu -- jah! Hal -- le -- lu -- jah! 
 Hal -- le -- lu -- jah! A -- men! 
 Hal -- le -- lu -- jah! Hal -- le -- lu -- jah!
@@ -126,7 +127,7 @@ PartPTwoVoiceOne =  \relative a, {
     d2 e4 | % 19
     a,4 ( b4 ) cis4  | \barNumberCheck #20
     d4 ( e4 ) e4 | % 21
-    a,2 \bar "||"
+    a,2 \bar "||"  \break
      | % 22
     a8. [ a16 ]  | % 23
     d4 d4 b8. [ b16 ] | % 24
@@ -149,19 +150,19 @@ PartPTwoVoiceOne =  \relative a, {
             
             \context Staff << 
                 \context Voice = "PartPOneVoiceOne" { \PartPOneVoiceOne }
-				
                 \new Lyrics \lyricsto "PartPOneVoiceOne" \PartPOneVoiceOneLyricsOne
-				
 				\new Lyrics \lyricsto "PartPOneVoiceOne" \PartPOneVoiceOneLyricsTwo
-				
 				\new Lyrics \lyricsto "PartPOneVoiceOne" \PartPOneVoiceOneLyricsThree
-				
 				\new Lyrics \lyricsto "PartPOneVoiceOne" \PartPOneVoiceOneLyricsFour
 							>>
 					>>
         \new Staff <<
             \context Staff << 
                 \context Voice = "PartPTwoVoiceOne" { \PartPTwoVoiceOne }
+				\new Lyrics \lyricsto "PartPTwoVoiceOne" \PartPOneVoiceOneLyricsOne
+				%\new Lyrics \lyricsto "PartPTwoVoiceOne" \PartPOneVoiceOneLyricsTwo
+				%\new Lyrics \lyricsto "PartPTwoVoiceOne" \PartPOneVoiceOneLyricsThree
+				%\new Lyrics \lyricsto "PartPTwoVoiceOne" \PartPOneVoiceOneLyricsFour
 				
 				
 							>>

@@ -41,7 +41,7 @@ print-page-number = ##f
 PartPOneVoiceOne =  \relative f' {
     \clef "treble" \key bes \major \time 6/8 | % 1
     \partial 8
-	f8 \mp | % 2
+	f8^"Solo" \mp | % 2
     bes8 [ bes8 bes8 ] f8 [ bes8 bes8 ]  | % 3
     g8 [ es8 g8 ] f4 f8 | % 4
     g8 [ es8 g8 ] a8 [ g8 a8 ] | % 5
@@ -65,7 +65,7 @@ PartPOneVoiceOne =  \relative f' {
     es8 [ d8 c8 ] f4 es8  | \barNumberCheck #20
     d8 ( [ f8 ) a8 ] bes4. ^\fermata \break \bar "||"
      | % 21
-    bes8 ( [ a8 ) bes8 ] c8. [ bes16 c8 ] | % 22
+    bes8^"Chorus" ( [ a8 ) bes8 ] c8. [ bes16 c8 ] | % 22
     d4. ~ d4 r8 | % 23
     es,8 ( [ d8 ) es8 ] f8 [ d'8 ^\fermata c8 ^\fermata ] | % 24
     bes4. ~ bes4 ^\fermata \bar "|."

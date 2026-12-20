@@ -48,7 +48,7 @@ PartPOneVoiceOne =  \relative c' {
     \break 
 	\repeat volta 2 {
         
-        r8 c8 | % 23
+        r8^"Coda" c8 | % 23
         c4 r8 c8 c4 r8 c8 | % 24
         b4 a4 g4 r8 g8 | % 25
         a4 b4 c4 d4  | % 26
@@ -322,7 +322,7 @@ PartPFourVoiceOne =  \relative c {
             
             \context Staff << 
                 \context Voice = "PartPOneVoiceOne" { \PartPOneVoiceOne }
-                \new Lyrics = "firstVerse" \lyricsto "PartPOneVoiceOne" \PartPOneVoiceOneLyricsOne
+                \new Lyrics \with { \override LyricText.font-shape = #'italic } \lyricsto "PartPOneVoiceOne" \PartPOneVoiceOneLyricsOne
 				%\new Lyrics \lyricsto "PartPOneVoiceOne" \PartPOneVoiceOneLyricsTwo
 				%\new Lyrics \lyricsto "PartPOneVoiceOne" \PartPOneVoiceOneLyricsThree
 							>>
@@ -339,7 +339,7 @@ PartPFourVoiceOne =  \relative c {
         \new Staff <<
             \context Staff << 
                 \context Voice = "PartPThreeVoiceOne" { \PartPThreeVoiceOne }
-				\new Lyrics \lyricsto "PartPThreeVoiceOne"  \BaseText
+				\new Lyrics \with { \override LyricText.font-shape = #'italic } \lyricsto "PartPThreeVoiceOne"  \BaseText
 				%\new Lyrics \lyricsto "PartPThreeVoiceOne" \PartPOneVoiceOneLyricsTwo
 				%\new Lyrics \lyricsto "PartPThreeVoiceOne" \PartPOneVoiceOneLyricsThree
 				
@@ -348,7 +348,7 @@ PartPFourVoiceOne =  \relative c {
         \new Staff <<
            \context Staff << 
                 \context Voice = "PartPFourVoiceOne" { \PartPFourVoiceOne }
-				\new Lyrics \lyricsto "PartPFourVoiceOne"  \BaseText
+				\new Lyrics \with { \override LyricText.font-shape = #'italic } \lyricsto "PartPFourVoiceOne"  \BaseText
 				%\new Lyrics \lyricsto "PartPFourVoiceOne" \PartPOneVoiceOneLyricsTwo
 				%\new Lyrics \lyricsto "PartPFourVoiceOne" \PartPOneVoiceOneLyricsThree
                 

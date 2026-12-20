@@ -47,7 +47,7 @@ And white -- robed In -- no -- cence from heaven de -- scends.
 Swift fly the years and rise th'ex -- pec -- ted morn;
 O, spring to light! O, spring to light! Th'au -- spi -- cious Babe be born!
 Swift fly the years and rise th'ex -- pec -- ted morn; __
-O, spring to light! Th'au -- spi -- cious Babe be born!
+O, spring __ to light! Th'au -- spi -- cious Babe be born!
 }
 
 PartPOneVoiceOneLyricsTwo =  \lyricmode 
@@ -56,8 +56,8 @@ Hark! a glad voice, the lone -- ly de -- sert cheers,
 Pre -- pare the way, a God, a God a -- ppears;
 A God, a God, the vo -- cal hills re -- ply;
 The rocks pro -- claim, the rocks pro -- claim th'a -- pproa -- ching De -- i -- ty.
-A God, a God, the vo -- cal hills re -- ply;\\
-The rocks pro -- claim th'a -- pproa -- ching De -- i -- ty.
+A God, a God, the vo -- cal hills re -- ply; __
+The rocks __ pro -- claim th'a -- pproa -- ching De -- i -- ty.
 }
 
 PartPOneVoiceOneLyricsThree =  \lyricmode 
@@ -65,9 +65,9 @@ PartPOneVoiceOneLyricsThree =  \lyricmode
 The Sav -- iour comes, by an -- cient seers fore -- told;
 Hear Him, ye deaf, and all ye blind be -- hold!
 He, from thick films, shall purge the vis -- ual ray
-And on the sight -- less, on the sight -- less eye -- ball pour the day.
-He, from thick films, shall purge the vis -- ual ray
-And on the sight -- less eye -- ball pour the day.
+And on the sight -- less eye _ _ _ _ -- ball pour the day.
+He, from thick films, shall purge the vis -- ual ray __
+And on __ the sight -- less eye -- ball pour the day.
 }
 
 
@@ -108,6 +108,26 @@ Swift fly the years and rise th'ex -- pec -- ted morn; __
 O, spring to light! Th'au -- spi -- cious Babe be born!
 }
 
+PartPThreeVoiceOneLyricsTwo =  \lyricmode 
+{\set stanza = #"2. "
+Hark! a glad voice, the lone -- ly de -- sert cheers,
+Pre -- pare the way, a God, a God a -- ppears;
+A God, a God, the vo -- cal hills re -- ply;
+The rocks pro -- claim th'a -- pproa -- ching De -- i -- ty.
+A God, a God, the vo -- cal hills re -- ply; __
+The rocks pro -- claim th'a -- pproa -- ching De -- i -- ty.
+}
+
+PartPThreeVoiceOneLyricsThree =  \lyricmode 
+{\set stanza = #"3. "
+The Sav -- iour comes, by an -- cient seers fore -- told;
+Hear Him, ye deaf, and all ye blind be -- hold!
+He, from thick films, shall purge the vis -- ual ray
+And on the sight -- less eye -- ball pour the day.
+He, from thick films, shall purge the vis -- ual ray __
+And on the sight -- less eye -- ball pour the day.
+}
+
 
 PartPFourVoiceOne = \relative c' {
 \clef "bass" \key g \major \time 2/2
@@ -133,14 +153,16 @@ g | c,( d e) fis | g fis e b | c2 d | g,2.
             \context Staff << 
                 \context Voice = "PartPOneVoiceOne" { \PartPOneVoiceOne }
                 \new Lyrics \lyricsto "PartPOneVoiceOne" \PartPOneVoiceOneLyricsOne
+				\new Lyrics \lyricsto "PartPOneVoiceOne" \PartPOneVoiceOneLyricsTwo
+				\new Lyrics \lyricsto "PartPOneVoiceOne" \PartPOneVoiceOneLyricsThree
 							>>
 					>>
         \new Staff <<
             \context Staff << 
                 \context Voice = "PartPTwoVoiceOne" { \PartPTwoVoiceOne }
 				\new Lyrics \lyricsto "PartPTwoVoiceOne" \PartPOneVoiceOneLyricsOne
-				\new Lyrics \lyricsto "PartPTwoVoiceOne" \PartPOneVoiceOneLyricsTwo
-				\new Lyrics \lyricsto "PartPTwoVoiceOne" \PartPOneVoiceOneLyricsThree
+				%\new Lyrics \lyricsto "PartPTwoVoiceOne" \PartPOneVoiceOneLyricsTwo
+				%\new Lyrics \lyricsto "PartPTwoVoiceOne" \PartPOneVoiceOneLyricsThree
 				%\new Lyrics \lyricsto "PartPTwoVoiceOne" \PartPOneVoiceOneLyricsFour
 				
 				
@@ -160,9 +182,9 @@ g | c,( d e) fis | g fis e b | c2 d | g,2.
         \new Staff <<
            \context Staff << 
                 \context Voice = "PartPFourVoiceOne" { \PartPFourVoiceOne }
-				\new Lyrics \lyricsto "PartPFourVoiceOne"  \PartPThreeVoiceOneLyricsOne
-				%\new Lyrics \lyricsto "PartPFourVoiceOne" \PartPOneVoiceOneLyricsTwo
-				%\new Lyrics \lyricsto "PartPFourVoiceOne" \PartPOneVoiceOneLyricsThree
+				\new Lyrics \lyricsto "PartPFourVoiceOne" \PartPThreeVoiceOneLyricsOne
+				\new Lyrics \lyricsto "PartPFourVoiceOne" \PartPThreeVoiceOneLyricsTwo
+				\new Lyrics \lyricsto "PartPFourVoiceOne" \PartPThreeVoiceOneLyricsThree
                 
 							>>
             >>

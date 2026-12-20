@@ -157,7 +157,6 @@ PartPTwoVoiceOneLyricsOne =  \lyricmode { "Hark," "hark!" what news
 PartPThreeVoiceOne =  \relative e' {
     \clef "treble" \key a \major \numericTimeSignature\time 4/4 
 	\repeat volta 3 {
-	
 	 e2 a4. a8
     | % 2
     a2 ( e4 ) fis4 | % 3
@@ -186,7 +185,7 @@ PartPThreeVoiceOne =  \relative e' {
     e1 }
 	\partial 4
 	r4
-	r2 r4	
+	r2 r4
 	e4 | % 3
     fis4 e4 d4 r4 
 	r2 r4 gis4 | % 5
@@ -194,8 +193,7 @@ PartPThreeVoiceOne =  \relative e' {
     a2 a2 | % 7
     a4 ( d,4 e4 ) fis4 | % 8
     e2 e2 | % 9
-    e1 \bar "|."
-    }
+    e1 \bar "|." }
 
 PartPThreeVoiceOneLyricsOne =  \lyricmode 
 {
@@ -251,9 +249,7 @@ PartPFourVoiceOne =  \relative a, {
     a2 cis2 | % 7
     d4 ( b4 cis4 ) d4 | % 8
     e2 e,2 | % 9
-    a1 \bar "|."
-	
-    }
+    a1 \bar "|."    }
 
 PartPFourVoiceOneLyricsOne =  \lyricmode { "Hark," "hark!" what news
     those an -- gels "bring?" Glad ti -- dings of a new -- born "King,"
@@ -274,8 +270,7 @@ PartPFourVoiceOneLyricsOne =  \lyricmode { "Hark," "hark!" what news
 			\context Voice = "PartPOneVoiceOne" { \PartPOneVoiceOne }
 			\new Lyrics \lyricsto "PartPOneVoiceOne" \PartPOneVoiceOneLyricsOne
 			\new Lyrics \lyricsto "PartPOneVoiceOne" \PartPOneVoiceOneLyricsTwo
-			\new Lyrics \lyricsto "PartPOneVoiceOne" 
-			\PartPOneVoiceOneLyricsThree
+			\new Lyrics \lyricsto "PartPOneVoiceOne" \PartPOneVoiceOneLyricsThree
 			>>
 		>>
 	\new Staff 
@@ -283,10 +278,9 @@ PartPFourVoiceOneLyricsOne =  \lyricmode { "Hark," "hark!" what news
 		\context Staff 
 			<< 
 			\context Voice = "PartPTwoVoiceOne" { \PartPTwoVoiceOne }
-			\new Lyrics \lyricsto "PartPTwoVoiceOne" \PartPOneVoiceOneLyricsOne
-			%\new Lyrics \lyricsto "PartPTwoVoiceOne"  %\PartPOneVoiceOneLyricsTwo
-			%\new Lyrics \lyricsto "PartPTwoVoiceOne" 
-			%\PartPOneVoiceOneLyricsThree
+			\new Lyrics \with { \override LyricText.font-shape = #'italic } \lyricsto "PartPTwoVoiceOne" \PartPOneVoiceOneLyricsOne
+			%\new Lyrics \lyricsto "PartPTwoVoiceOne"  \PartPOneVoiceOneLyricsTwo
+			%\new Lyrics \lyricsto "PartPTwoVoiceOne"  \PartPOneVoiceOneLyricsThree
 			>>
 		>>
 	\new Staff 
@@ -295,9 +289,8 @@ PartPFourVoiceOneLyricsOne =  \lyricmode { "Hark," "hark!" what news
 			<< 
 			\context Voice = "PartPThreeVoiceOne" { \PartPThreeVoiceOne }
 			\new Lyrics \lyricsto "PartPThreeVoiceOne"  \PartPThreeVoiceOneLyricsOne
-			\new Lyrics \lyricsto "PartPThreeVoiceOne"   \PartPOneVoiceOneLyricsTwo
-			\new Lyrics \lyricsto "PartPThreeVoiceOne"  
-			\PartPOneVoiceOneLyricsThree
+			\new Lyrics \lyricsto "PartPThreeVoiceOne"  \PartPOneVoiceOneLyricsTwo
+			\new Lyrics \lyricsto "PartPThreeVoiceOne"  \PartPOneVoiceOneLyricsThree
 			>>
 		>>
 	\new Staff 
@@ -305,7 +298,7 @@ PartPFourVoiceOneLyricsOne =  \lyricmode { "Hark," "hark!" what news
         \context Staff 
 			<< 
                 \context Voice = "PartPFourVoiceOne" { \PartPFourVoiceOne }
-				\new Lyrics \lyricsto "PartPFourVoiceOne"  \PartPThreeVoiceOneLyricsOne
+				\new Lyrics \with { \override LyricText.font-shape = #'italic } \lyricsto "PartPFourVoiceOne"  \PartPThreeVoiceOneLyricsOne
 				%\new Lyrics \lyricsto "PartPFourVoiceOne"  %\PartPOneVoiceOneLyricsTwo
 				%\new Lyrics \lyricsto "PartPFourVoiceOne"
 				%\PartPOneVoiceOneLyricsThree

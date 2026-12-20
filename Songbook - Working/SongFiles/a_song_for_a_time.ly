@@ -11,9 +11,9 @@ print-page-number = ##f
 	system-system-spacing #'basic-distance = #20
 
     paper-width = 21.0\cm
-    paper-height = 16\cm
+    paper-height = 29.7\cm
     top-margin = 1.0\cm
-    bottom-margin = 0.0\cm 
+    bottom-margin = 2.0\cm 
     left-margin = 1.0\cm
     right-margin = 1.0\cm
     }
@@ -26,7 +26,7 @@ PartPOneVoiceOne =  \relative f' {
     \clef "treble" \key f \major \numericTimeSignature\time 4/4 
 	\partial 4 \repeat volta 4 {
 	f8  [ ( f8 )  ] | % 2
-    a4 g8 [ g8 ] f4 a8 [ a8 ] | % 3
+    a4 g8 [ g8 ] f4 a8 [ bes8 ] | % 3
     \time 3/2  c4 bes4 a2. g8 [ f8 ] | % 4
     \numericTimeSignature\time 4/4  e4 f4 bes4 a4 | % 5
     g2. g8 [ g8 ] | % 6
@@ -36,7 +36,7 @@ PartPOneVoiceOne =  \relative f' {
     f2. }
     }
 
-PartPOneVoiceOneLyricsOne =  \lyricmode { 
+CHORUS =  \lyricmode { 
 \override Lyrics.LyricText.font-shape = #'italic
 A song for a time when the sweet bells "chime," 
 Cal -- ling rich and poor to pray,
@@ -60,9 +60,8 @@ PartPTwoVoiceOne =  \relative c' {
     c2. }
     }
 
-PartPTwoVoiceOneLyricsOne =  \lyricmode { if song for time when sweet
-    bells "chime," Cal -- rich and poor \skip4 "topra\"y," On joy -- ful
-    mom when Christ was "born," On that ho -- ly Christ -- mas "Day." }
+
+	
 PartPThreeVoiceOne =  \relative a' {
     \clef "treble" \key f \major \numericTimeSignature\time 4/4 
 	\partial 4 \repeat volta 4 {
@@ -78,9 +77,7 @@ PartPThreeVoiceOne =  \relative a' {
     a2. }
     }
 
-PartPThreeVoiceOneLyricsOne =  \lyricmode { A song for time when sweet
-    bells "chime," Cal -- rich and poor \skip4 "topray," On joy -- ful
-    morn when Christ was "born," On that ho -- ly Christ -- mas "Day." }
+
 PartPFourVoiceOne =  \relative f {
     \clef "bass" \key f \major \numericTimeSignature\time 4/4 
 	\partial 4 \repeat volta 4 {
@@ -90,15 +87,12 @@ PartPFourVoiceOne =  \relative f {
     \time 3/2  e4 c4 f2. bes8 [ a8 ] | % 4
     \numericTimeSignature\time 4/4  g4 f4 e4 f4 | % 5
     c2. bes'8 [ bes8 ] | % 6
-    \time 3/2  bes4 a4 g2. c,8 [ bes8 ]  | % 7
+    \time 3/2  bes4 a4 g2. c,8 ( bes8 )  | % 7
     a4 g4 f2 e'4. e8 | % 8
     \numericTimeSignature\time 4/4  f4 bes,4 c4 c4 | % 9
     f,2. }
     }
 
-PartPFourVoiceOneLyricsOne =  \lyricmode { A song for time when sweet
-    bells "chime," Cal -- rich and poor \skip4 "topray," On joy -- ful
-    mom when Christ was "born," On that ho -- ly Christ -- mas "Day." }
 
 
 % The score definition
@@ -109,44 +103,88 @@ PartPFourVoiceOneLyricsOne =  \lyricmode { A song for time when sweet
             
             \context Staff << 
                 \context Voice = "PartPOneVoiceOne" { \PartPOneVoiceOne }
-                \new Lyrics = "firstVerse" \lyricsto "PartPOneVoiceOne" \PartPOneVoiceOneLyricsOne
-				%\new Lyrics \lyricsto "PartPOneVoiceOne" \PartPOneVoiceOneLyricsTwo
-				%\new Lyrics \lyricsto "PartPOneVoiceOne" \PartPOneVoiceOneLyricsThree
+                \new Lyrics \lyricsto "PartPOneVoiceOne" \CHORUS
 							>>
 					>>
         \new Staff <<
             \context Staff << 
                 \context Voice = "PartPTwoVoiceOne" { \PartPTwoVoiceOne }
-				\new Lyrics \lyricsto "PartPTwoVoiceOne" \PartPOneVoiceOneLyricsOne
-				%\new Lyrics \lyricsto "PartPTwoVoiceOne"  \PartPOneVoiceOneLyricsTwo
-				%\new Lyrics \lyricsto "PartPTwoVoiceOne" 
-				\PartPTwoVoiceOneLyricsThree
+				\new Lyrics \lyricsto "PartPTwoVoiceOne" \CHORUS
 				
 							>>
             >>
         \new Staff <<
             \context Staff << 
                 \context Voice = "PartPThreeVoiceOne" { \PartPThreeVoiceOne }
-				\new Lyrics = "TfirstVerse"\lyricsto "PartPThreeVoiceOne"  \PartPOneVoiceOneLyricsOne
-				%\new Lyrics \lyricsto "PartPThreeVoiceOne"   \PartPOneVoiceOneLyricsTwo
-				%\new Lyrics \lyricsto "PartPThreeVoiceOne"  \PartPOneVoiceOneLyricsThree
+				\new Lyrics \lyricsto "PartPThreeVoiceOne"  \CHORUS
 				
                 >>
             >>
         \new Staff <<
            \context Staff << 
                 \context Voice = "PartPFourVoiceOne" { \PartPFourVoiceOne }
-				\new Lyrics \lyricsto "PartPFourVoiceOne"  \PartPOneVoiceOneLyricsOne
-				%\new Lyrics \lyricsto "PartPFourVoiceOne"  %\PartPOneVoiceOneLyricsTwo
-				%\new Lyrics \lyricsto "PartPFourVoiceOne"
-				%\PartPOneVoiceOneLyricsThree
+				\new Lyrics \lyricsto "PartPFourVoiceOne"  \CHORUS
+
                 
 							>>
             >>
 			
 			>>
-  	
-	
-	
-  }
+}
 
+
+\markup \fontsize #1 {
+\fill-line{
+\wordwrap-string #"
+1.
+
+The Squire came forth from his rich old hall
+
+And the peasants by two and by three
+
+The woodman let his hatchet fall
+
+And the shepherd left his tree"
+}}
+
+\markup \fontsize #1  {\vspace #2
+\fill-line{
+  \wordwrap-string #"
+  2.
+  
+Through the churchyard snow in a goodly row
+
+There came forth old and young
+
+And with one consent in prayer they bent
+
+And with one consent they sang"
+}}
+
+\markup \fontsize #1 {\vspace #2
+\fill-line{
+  \wordwrap-string #"
+  3.
+  
+We’ll cherish it now at the time of strife
+
+As a holy and peaceful thing
+
+For it tells of His love coming down from above
+
+And the peace He deigns to bring"
+}}
+
+\markup \fontsize #1  {\vspace #2
+\fill-line{
+\wordwrap-string #"
+4.
+
+In those good old days of prayer and praise
+
+‘Twas a season of right goodwill
+
+For they kept His birthday holy then
+
+And we’ll keep it holy still"
+}}

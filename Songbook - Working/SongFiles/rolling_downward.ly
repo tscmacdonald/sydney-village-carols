@@ -11,7 +11,7 @@ markup-system-spacing #'basic-distance = #15
     paper-width = 21.0\cm
     paper-height = 29.7\cm
     top-margin = 1.0\cm
-    bottom-margin = 2.0\cm 
+    bottom-margin = 1.5\cm 
     left-margin = 1.0\cm
     right-margin = 1.0\cm
     }
@@ -26,7 +26,7 @@ PartPOneVoiceOne =  \relative d' {
     g4. g2. g8 ( [ b8 ) d,8 ] | % 3
     g4. g2. g4 a8 | % 4
     b4. d4. d4 b8 b8 [ a8 g8 ]  | % 5
-    a2. ~ a4. \break
+    a2. ~ a4. 
 	d,8 ( [ e8 ) fis8 ] | % 6
     g4. g2. g8 ( [ b8 ) d,8 ] | % 7
     g4. g2. g4 b8  | % 8
@@ -40,10 +40,9 @@ PartPOneVoiceOne =  \relative d' {
 	a4. a a4 g8 fis4 g8 |
 	a2. ~ a4. d,8 ([ e) fis]
 	g4. g2. g8([ a) b] |
-	c4. c2. c8([ d ) e] |
+	c4. c2.^\fermata c8([ d ) e] |
 	d4. b b ~ b4 a8 |
-	g2. ~ g4. s4.
-	} 
+	g2. ~ g4. } 
 	\new Voice {
 	\voiceOne
 	\stemUp \slurUp \tieUp
@@ -52,12 +51,11 @@ PartPOneVoiceOne =  \relative d' {
 	c4. c c4 b8 a4 b8 |
 	c2. ~ c4. d8([ d) d] |
 	b4. b2. b8 [( c) d] |
-	e4. g2. ^\fermata g8 ([ g) g] |
+	e4. g2.  g8 ([ g) g] |
 	g4. d d ~ d4 c8 |
 	b2. ~ b4.}	
 	>>
-	 \bar "|."
-    }
+	}
 	
 
 
@@ -82,7 +80,7 @@ PartPTwoVoiceOne =  \relative d' {
     d4. d2. b8 ( [ c8 ) d8 ] | % 16
     e4. e2. ^\fermata e8 ( [ f8 ) g8 ] | % 17
     g4. g4. g4. ~ g4 d8 | % 18
-    d2. ~ d4. }
+    d2. ~ d4. \bar "|."  }
 
 LyricsOne =  \lyricmode { 
 	\set stanza = "1. "
@@ -130,9 +128,9 @@ PartPThreeVoiceOne =  \relative fis' {
     fis4. fis4. fis4 g8 a4 g8 | % 14
     fis2. ~ fis4. fis8 ( [ g8 ) a8 ]  | % 15
     g4. g2. g4 g8 | % 16
-    g4. g2. ^\fermata g4 c8 | % 17
+    g4. g2.^\fermata  g4 c8 | % 17
     b4. d4. d4. ~ d4 c8 | % 18
-    b2. ~ b4. }
+    b2. ~ b4. \bar "|." }
 
 
 PartPFourVoiceOne =  \relative d {
@@ -143,7 +141,7 @@ PartPFourVoiceOne =  \relative d {
     g4. g4. g4 g8 c,8 [ c8 d8 ]  | % 5
     d2. ~ d4. d4 d8 | % 6
     g,4. g2. g4 g8 | % 7
-    g4. g2. ^\fermata g4 g8  | % 8
+    g4. g2. g4 g8  | % 8
     d'4. d4. d4 d8 a4 a8 | % 9
     d2. ~ d4. \bar "||"
    
@@ -153,9 +151,9 @@ PartPFourVoiceOne =  \relative d {
     d4. d4. d4 d8 d4 d8 | % 14
     d2. ~ d4. d4 d8  | % 15
     g,4. g2. g'4 g8 | % 16
-    c,4. c2. ^\fermata c4 c8 | % 17
+    c,4. c2.^\fermata  c4 c8 | % 17
     d4. d4. d4. ~ d4 d8 | % 18
-    g,2. ~ g4. }
+    g,2. ~ g4. \bar "|." }
 
 
 
@@ -166,15 +164,17 @@ PartPFourVoiceOne =  \relative d {
         \new Staff <<
             \context Staff << 
                 \context Voice = "PartPOneVoiceOne" { \PartPOneVoiceOne }
-                \new Lyrics \lyricsto "PartPOneVoiceOne" \LyricsOne
+                \new Lyrics \with { \override LyricText.font-shape = #'italic } \lyricsto "PartPOneVoiceOne" \LyricsOne
+				%\new Lyrics \lyricsto "PartPOneVoiceOne" \LyricsTwo
+				%\new Lyrics \lyricsto "PartPOneVoiceOne" \LyricsThree
                 >>
             >>
         \new Staff <<
             \context Staff << 
                 \context Voice = "PartPTwoVoiceOne" { \PartPTwoVoiceOne }
-				\new Lyrics \lyricsto "PartPOneVoiceOne" \LyricsOne
-				\new Lyrics \lyricsto "PartPOneVoiceOne" \LyricsTwo
-				\new Lyrics \lyricsto "PartPOneVoiceOne" \LyricsThree
+				\new Lyrics \lyricsto "PartPTwoVoiceOne" \LyricsOne
+				\new Lyrics \lyricsto "PartPTwoVoiceOne" \LyricsTwo
+				\new Lyrics \lyricsto "PartPTwoVoiceOne" \LyricsThree
 				
 				
 							>>
@@ -182,9 +182,9 @@ PartPFourVoiceOne =  \relative d {
         \new Staff <<
             \context Staff << 
                 \context Voice = "PartPThreeVoiceOne" { \PartPThreeVoiceOne }
-				\new Lyrics \lyricsto "PartPOneVoiceOne"  \LyricsOne
-				%\new Lyrics \lyricsto "PartPThreeVoiceOne"   %\PartPOneVoiceOneLyricsTwo
-				%\new Lyrics \lyricsto "PartPThreeVoiceOne"  
+				\new Lyrics \with { \override LyricText.font-shape = #'italic } \lyricsto "PartPThreeVoiceOne"  \LyricsOne
+				%\new Lyrics \lyricsto "PartPThreeVoiceOne"  \LyricsTwo
+				%\new Lyrics \lyricsto "PartPThreeVoiceOne"  \LyricsThree
 				%\PartPOneVoiceOneLyricsThree
 				
                 >>
@@ -192,7 +192,7 @@ PartPFourVoiceOne =  \relative d {
         \new Staff <<
            \context Staff << 
                 \context Voice = "PartPFourVoiceOne" { \PartPFourVoiceOne }
-				\new Lyrics \lyricsto "PartPOneVoiceOne"  \LyricsOne
+				\new Lyrics \with { \override LyricText.font-shape = #'italic } \lyricsto "PartPOneVoiceOne"  \LyricsOne
 			
                 
 							>>

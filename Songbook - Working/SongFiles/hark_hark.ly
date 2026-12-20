@@ -43,7 +43,7 @@ PartPOneVoiceOne =  \relative f' {
     bes2 bes4 bes4 | % 11
     g2 f2 | % 12
     g4 ( a4 bes4 ) c4 | % 13
-    a2. f4 | % 14
+    a2. \repeat segno 2 {f4 | % 14
     g4 a4 bes4 r4 | % 15
     r2 r4 bes4 \break | % 16
     a4 bes4 c4 r4 | % 17
@@ -51,7 +51,7 @@ PartPOneVoiceOne =  \relative f' {
     d'2 bes2 | % 19
     es4 ( c4 d4 ) es4 | \barNumberCheck #20
     d2 c2 | % 21
-    bes2. }
+    bes2. }}
     }
 
 PartPOneVoiceOneLyricsOne =  \lyricmode 
@@ -104,7 +104,7 @@ A sa -- viour of this world was born.
     f2 f4 f4 | % 11
     es2 d2 | % 12
     es2 ( d4 ) es4 | % 13
-    f2. d4 | % 14
+    f2. \repeat segno 2 { d4 | % 14
     es4 c4 d4 r4 | % 15
     r2 r4 d4 \break | % 16
     c4 d4 es4 r4 | % 17
@@ -113,7 +113,7 @@ A sa -- viour of this world was born.
     g4 ( a4 bes4 ) c4 | \barNumberCheck #20
     bes2 a2 | % 21
     f2. 
-    }
+    }}
 
 PartPTwoVoiceOneLyricsOne =  \lyricmode { "Hark," "hark!" "Hark,"
     "hark!" what news those an -- gels "bring?" Glad ti -- dings of a
@@ -136,7 +136,7 @@ PartPThreeVoiceOne =  \relative f' {
     f2 f4 bes4 | % 11
     bes2 bes2 | % 12
     c2 ( d4 ) c4 | % 13
-    c2. r4 | % 14
+    c2. \repeat segno 2 { r4 | % 14
     r2 r4 d4 | % 15
     es4 d4 c4 r4 \break | % 16
     r2 r4 f4 | % 17
@@ -145,7 +145,7 @@ PartPThreeVoiceOne =  \relative f' {
     bes4 ( c4 d4 ) es4 | \barNumberCheck #20
     d2 c2 | % 21
     d2. 
-    }
+    }}
 
 PartPThreeVoiceOneLyricsOne =  \lyricmode 
 {
@@ -202,16 +202,16 @@ PartPFourVoiceOne =  \relative bes, {
     bes,2 d4 bes4 | % 11
     es2 d2 | % 12
     es4 ( c4 bes4 ) c4 | % 13
-    <f f,>2. r4 | % 14
+    <f f,>2. \repeat segno 2 { r4 | % 14
     r2 r4 d4 | % 15
     es4 d4 c4 r4  | % 16
-    r2 r4 g4 | % 17
+    r2 r4 f4 | % 17
     f8 ( [ g8 ) f8 ( es8 ) ] d4 c4 | % 18
     bes2 d2 | % 19
     es4 ( c4 d4 ) es4 | \barNumberCheck #20
     f2 <f f,>2 | % 21
     bes,2. 
-    }
+    }}
 
 PartPFourVoiceOneLyricsOne =  \lyricmode { "Hark," "hark!" "Hark,"
     "hark!" what news those an -- gels "bring?" Glad ti -- dings of a

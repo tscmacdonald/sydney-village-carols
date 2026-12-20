@@ -29,7 +29,7 @@ PartPOneVoiceOne =  \relative f' {
     a4 a4 | % 7
     g4 g4 | % 8
     g2  \break | % 9
-    c8 ^\segno ( [ a8 ) ] d8 ( [ c8 ) ] | \barNumberCheck #10
+    \repeat segno 2 { c8  ( [ a8 ) ] d8 ( [ c8 ) ] | \barNumberCheck #10
     bes8 ( [ g8 ) ] c8 ( [ bes8 ) ] | % 11
     a8 ( [ f8 ) ] bes8 [( a8 )] | % 12
     a4 ( g4 ) | % 13
@@ -42,7 +42,7 @@ PartPOneVoiceOne =  \relative f' {
     bes4. g8 | % 23
     f4 e4 | % 24
     f2 \bar "|."
-    }
+    }}
 
 PartPOneVoiceOneLyricsOne =  \lyricmode { 
 \set stanza = "1. "
